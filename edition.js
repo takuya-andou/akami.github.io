@@ -22,12 +22,12 @@ const LABLINE=()=>t('AIで試したことと、その結果','What we tried with
 const head=(name,more,key,line='')=>`<div class="sectionHead"><h2${line?' class="withline"':''}>${name}${line?`<span>${line}</span>`:''}</h2>${link(key,more)}</div>`;
 function home(){
  return `<section class="open">
- <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1><div class="desk"><p class="say assistant">${t('akamiのAIがお話を伺います。<br>AIに任せたい仕事を教えてください。','I’m akami’s AI.<br>What work would you hand to AI?')}</p><button class="write" onclick="openChat()"><span>${t('相談を書く','Write to our AI')}</span><i>${arrow}</i></button></div></div>
+ <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1><p class="what">${t('AIで動く仕事と<wbr>サービスを作ります。','We build work and services that run on AI.')}</p><div class="desk"><p class="say assistant">${t('akamiのAIがお話を伺います。<br>AIに任せたい仕事を教えてください。','I’m akami’s AI.<br>What work would you hand to AI?')}</p><button class="write" onclick="openChat()"><span>${t('相談を書く','Write to our AI')}</span><i>${arrow}</i></button></div></div>
  </section>
- <section id="offer" class="offer"><h2>${t('AIで動く仕事と<wbr>サービスを作ります。','We build work and services that run on AI.')}</h2><ul class="shows">
+ <section id="offer" class="offer"><ul class="shows">
 <li><small>${t('進め方','How it works')}</small><a class="pic way" href="${url('about')}">${path()}</a><a class="can1" href="${url('about')}">${t('経営者と進めるAI顧問','AI advisory for company leaders')}${arrow}</a></li>
 <li><small>${t('提供先','Clients')}</small><div class="pic two">${['ichigeki','nankan'].map(k=>`<a href="${url(k)}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></a>`).join('')}</div><a class="can1" href="${url('works')}">${t('予測AIの開発と運用','Building and running prediction AI')}${arrow}</a></li>
-<li><small>${t('自社サービス','Our own')}</small><a class="pic" href="${url('mikomi')}"><span class="mk"><img src="assets/logo.svg" alt="">${works.mikomi[0]}</span></a><a class="can1" href="${url('mikomi')}">${t('AIを使った新しいサービスの開発','Creating new services with AI')}${arrow}</a></li></ul>${mail()}</section>
+<li><small>${t('自社サービス','Our own')}</small><a class="pic" href="${url('mikomi')}"><span class="mk"><img src="assets/logo.svg" alt="">${works.mikomi[0]}</span></a><a class="can1" href="${url('mikomi')}">${t('AIを使った新しいサービスの開発','Creating new services with AI')}${arrow}</a></li></ul></section>
  <section class="rule">${head('Lab',t('記事一覧','All notes'),'lab',LABLINE())}${['talk','check','study'].map(story).join('')}</section>
  <section class="rule">${head('About',t('事業の詳細','Our business'),'about')}<dl class="corp">
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
