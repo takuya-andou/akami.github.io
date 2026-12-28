@@ -17,7 +17,9 @@ works={
 };
 notes={
  talk:[t('映像制作','Video'),t('自撮り風に話す人物映像','Selfie-style talking videos'),''],
- check:[t('画像制作','Images'),t('動くLINEスタンプ24点の制作テスト','Making 24 animated LINE stickers'),t('開発中の「わがやスタンプ」で、納品前の照合とAIによる確認を試しました。','A test order for Wagaya Stamp, a service in development.')],
+ manga:[t('漫画制作','Manga'),t('<span class="nb">コードだけで描いた</span><span class="nb">読み切り漫画</span><span class="nb">「最後の一字」</span>','The Last Character, a manga drawn in code'),''],
+ studio:[t('漫画制作','Manga'),t('<span class="nb">漫画を作る</span><span class="nb">スタジオ</span><span class="nb">「コマドリ」</span>','Komadori, our manga studio'),''],
+ check:[t('画像制作','Images'),t('<span class="nb">動くLINEスタンプ</span><span class="nb">「ふわふわ猫・むぎの毎日」</span>','Mugi the cat, 24 animated LINE stickers'),''],
  study:[t('調査','Research'),t('AIの仮想回答と、人の回答の比較','Simulated answers and real answers'),t('ミコミの設計のもとになった研究を読む。','Designing Mikomi and interpreting synthetic feedback.')],
  draw:[t('絵画制作','Art'),t('コードだけで描いた夕景「ひらく」','Hiraku, a sunset drawn in code'),t('「ひらく」の紙と顔料の作り方。','How we modeled paper and pigment in Hiraku.')],
  site:[t('サイト制作','Web'),t('このサイトの制作記録','Making this website'),t('どこを押すかをAIに聞き、誰に届けるかを人が決めた記録。','AI suggested paths. Our founder chose an audience.')],
@@ -51,14 +53,14 @@ function inside(){
  if(r==='privacy')return privacy();
  if(r==='jurassic'){
   const [name,copy,,img,out]=works.jurassic
-  return '<article class="detail">'+back('works','Works')+'<div class="kicker">'+t('ブラウザ版　／　代表の個人サイトで公開','Browser game · Hosted on the founder’s personal site')+'</div><h1>'+name+'</h1><p>'+copy+'</p>'+link(out,t('ブラウザで遊ぶ','Play in browser'))+'<img src="assets/'+img+'" alt="'+name+'">'+link('game',works.game[0])+'</article>'
+  return '<article class="detail">'+back('works','Works')+'<div class="kicker">'+t('ブラウザ版　／　代表の個人サイトで公開','Browser game · Hosted on the founder’s personal site')+'</div><h1>'+name+'</h1><p>'+copy+'</p>'+link(out,t('ブラウザで遊ぶ','Play in browser'))+'<img src="assets/'+img+'" alt="'+name+'">'+'</article>'
  }
  if(r==='nankan'||r==='ichigeki'){
   const [name,,category,img,out]=works[r], boat=r==='ichigeki'
-  return '<article class="detail">'+back('works','Works')+'<h1>'+name+'</h1><figure class="casebrand"><img src="assets/'+img+'" alt="'+name+'"></figure><small class="who">'+(boat?t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'):t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'))+'</small>'+flow(...steps3[r]())+link(out,name+t('の公式サイト',' · Official site'))+link(boat?'nankan':'ichigeki',works[boat?'nankan':'ichigeki'][0])+'</article>'
+  return '<article class="detail">'+back('works','Works')+'<h1>'+name+'</h1><figure class="casebrand"><img src="assets/'+img+'" alt="'+name+'"></figure><small class="who">'+(boat?t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'):t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'))+'</small>'+flow(...steps3[r]())+link(out,name+t('の公式サイト',' · Official site'))+'</article>'
  }
  if(Object.hasOwn(works,r)&&['watch','read'].includes(works[r][2])){
-  const note='draw';
+  const note=r==='hiraku'?'draw':'manga';
   const [label,copy,,img]=works[r]
   const media='<img src="assets/'+img+'" alt="'+label+'">';
   return '<article class="detail">'+back('lab','Lab')+'<div class="kicker">'+t('制作実験','Experiment')+'</div><h1>'+label+'</h1><p>'+copy+'</p>'+media+link(note,notes[note][1])+'</article>'
@@ -73,6 +75,8 @@ function inside(){
 function article(){
  if(r==='site')return siteStory();
  if(r==='check')return checkStory();
+ if(r==='manga')return mangaStory();
+ if(r==='studio')return studioStory();
  if(r==='gpu')return gpuReport()+'<div class="panel"><h2>'+t('1人のときの待ち時間','Time to first token · one request')+'</h2>'+bars(2.30,1.54,'s')+'<h2>'+t('2人同時の合計生成速度','Aggregate decode · two concurrent requests')+'</h2>'+bars(914,321,'tok/s')+'</div><h2>'+t('測定条件','Test setup')+'</h2><p>'+t('合成した英語の文章を16,384トークン入力。キャッシュを再利用せず、1要求につき1,024トークンを生成。各条件3回の中央値です。','Synthetic English, 16,384 input tokens and 1,024 output tokens per request, cold cache. Median of three runs per condition.')+'</p><p>'+t('2枚×2組','2 pairs')+' (TP2 × 2)　Radiance 2.4.0 (WANAB3) · Qwen3.8-Flash-Next IQR-V4 · BF16 KV · MTP ≤ 9<br>'+t('4枚まとめて','Group of 4')+' (TP4)　Radiance 1.15.0 (custom) · FP8/IQ4_R MoE MTP-FT · FP8 KV · MTP ≤ 3</p><p>'+t('エンジン、モデルの重み、キャッシュ設定も異なります。結果は構成全体の比較で、GPUの分け方だけの効果は切り分けられません。','The engines, weights and cache settings differ. These results compare the complete setups and do not isolate the effect of grouping GPUs.')+'</p><a class="textlink" download href="assets/r9700-trials.csv">'+t('各試行の測定値','Download individual runs')+' ↓ CSV</a><a class="textlink" download href="assets/r9700-radiance.csv">'+t('条件別の中央値と測定元リンク','Medians and source links')+' ↓ CSV</a>'+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'));
  if(r==='study')return studyStory();
  if(r==='talk')return talkStory();
