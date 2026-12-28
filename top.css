@@ -110,3 +110,21 @@ dialog small a{color:inherit;text-decoration:underline}
 
 .client .part{display:flex;align-items:baseline;gap:14px;margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.6}.client .part small{color:var(--red);font-size:13px;flex:none}
 .detail .flow{grid-template-columns:repeat(3,1fr)}
+
+.open>div>h1{flex:none}
+.desk{width:min(430px,38vw);display:grid;gap:16px}.desk .say{margin:0;font-size:17px;padding:16px 20px;max-width:none;justify-self:start}
+.desk .write{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #a9a89f;border-radius:14px;padding:9px 9px 9px 20px;font-size:16px;color:#62625b;cursor:pointer;text-align:left}.desk .write i{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}.desk .write i svg{margin:0}
+@media(max-width:1000px){.open>div{display:block}.desk{width:auto;margin-top:22px}}
+
+.shows{list-style:none;padding:0;margin:clamp(30px,3vw,48px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,34px)}.shows li{display:flex;flex-direction:column;align-items:flex-start}
+.shows>li{position:relative}.shows>li>small{position:absolute;left:14px;top:11px;z-index:1;color:#62625b;font-size:13px;font-weight:600;line-height:1.4;pointer-events:none}.shows .pic{width:100%;aspect-ratio:1.55;border-radius:12px;background:#fff;color:#1e1e1b;overflow:hidden;display:grid;place-items:center;margin-bottom:18px}.shows .full{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.shows .two{grid-template-rows:1fr 1fr}.shows .two a{display:grid;place-items:center;width:100%;height:100%}.shows .two a+a{border-top:1px solid #e6e4da}.shows .two img{max-width:58%;max-height:58px}.shows .two a+a img{max-width:62%}
+.shows .pic{padding:0;gap:0;justify-content:stretch;align-content:stretch}.shows .way{background:#fbfaf6}.shows .path{margin:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);justify-items:stretch}.shows .path svg{width:58px;height:58px;padding:14px}.shows .path b{font-size:16px}.shows .path li{display:grid;justify-items:center;width:100%}.shows .path li+li:before{top:29px;right:calc(50% + 38px);width:calc(100% - 76px)}.shows .path li+li:after{top:25px;right:calc(50% + 38px)}
+.shows .can1{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font-size:clamp(17px,1.4vw,23px);font-weight:600;line-height:1.5}.shows .can1 svg{flex:none}.shows .mk{display:flex;align-items:center;gap:14px;font-size:clamp(28px,2.6vw,42px);font-weight:700;color:#2b2550}.shows .mk img{width:1.5em}
+@media(max-width:760px){.shows{grid-template-columns:1fr;gap:20px}.shows .pic{aspect-ratio:2.35;margin-bottom:6px}.shows .two img{max-height:44px}.shows .path svg{width:48px;height:48px;padding:11px}.shows .path b{font-size:14px}.shows .path li{gap:6px}.shows .path li+li:before{top:24px;right:calc(50% + 32px);width:calc(100% - 64px)}.shows .path li+li:after{top:20px;right:calc(50% + 32px)}.shows .mk{font-size:30px}.shows .can1{min-height:44px}}
+@media(min-width:761px) and (max-width:1000px){.shows .path svg{width:44px;height:44px;padding:10px}.shows .path li+li:before{top:22px;right:calc(50% + 28px);width:calc(100% - 56px)}.shows .path li+li:after{top:18px;right:calc(50% + 28px)}}
+
+.about .five{grid-template-columns:repeat(5,1fr)}
+@media(max-width:760px){.about .five{grid-template-columns:1fr;gap:26px}.about .five li{grid-template-columns:52px auto 1fr;justify-items:start;align-items:center;gap:16px;text-align:left}.about .five svg{width:52px;height:52px;padding:12px}.about .five b{font-size:17px}.about .five small{font-size:13px}.about .five li+li:before{left:26px;right:auto;top:-22px;width:0;height:18px;border-top:0;border-left:1.6px solid currentColor}.about .five li+li:after{left:22px;right:auto;top:-13px;transform:rotate(135deg)}}
+.shows .path svg{border:0;padding:0;width:44px;height:44px}.shows .path li+li:before{top:22px}.shows .path li+li:after{top:18px}
+@media(max-width:760px){.shows .path svg{width:34px;height:34px;padding:0}.shows .path li+li:before{top:17px}.shows .path li+li:after{top:13px}}

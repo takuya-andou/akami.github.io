@@ -1,8 +1,6 @@
 const flow=(a,b,c)=>`<ol class="flow"><li>${a}</li><li class="ours"><small>${t('akamiの担当','akami')}</small><span>${b}</span></li><li>${c}</li></ol>`;
 const client=(k,who,steps)=>`<a class="client" href="${url(k)}"><div class="plate2 plate-${k}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></div><small class="who">${who}</small><h3>${works[k][0]}${arrow}</h3><div class="part"><small>${t('akamiの担当','Our part')}</small>${steps[1]}</div></a>`;
-const own=(k,img,what)=>`<a class="own own-${k}" href="${url(k)}"><div class="shot"><img src="assets/${img}" alt=""></div><h3>${works[k][0]}${arrow}</h3><small>${what}</small></a>`;
-const OPEN=3;
-const mail=()=>`<div class="ask"><div class="seats"><small>${t('新規のご依頼','New clients')}</small><b>${OPEN>0?t(`残り${OPEN}社`,`${OPEN} ${OPEN>1?'places':'place'} left`):t('次の枠をご案内します','Ask us about the next opening')}</b></div>${askButton()}</div>`;
+const mail=()=>`<div class="ask">${askButton()}</div>`;
 const go=(id,label)=>`<button onclick="document.querySelector('#${id}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">${label}${arrow}</button>`;
 const aiDot='<i class="dot">AI</i>';
 const shapes={
@@ -17,29 +15,19 @@ const shapes={
  app:'<path d="M3 4h18v16H3zM3 9h18M6 6.500h.01M8.500 6.500h.01M7 13h6m-6 3h10"/>'
 };
 const ico=new Proxy(shapes,{get:(o,k)=>svg(o[k])});
-const path=()=>`<ol class="path"><li>${ico.talk}<b>${t('決める','Decide')}</b></li><li>${ico.make}<b>${t('作る','Build')}</b></li><li>${ico.loop}<b>${t('回る','Run')}</b></li></ol>`;
-const jobs=()=>`<ul class="can"><li><a href="${url('about')}"><b>${t('経営者と進めるAI顧問','AI advisory for company leaders')}</b><small>${t('進め方','How it works')}${arrow}</small></a></li>${[['ichigeki',t('予測AIの開発と運用','Building and running prediction AI')],['mikomi',t('AIを使った新しいサービスの開発','Creating new services with AI')]].map(([k,n])=>`<li><a href="${url(k)}"><b>${n}</b><small>${works[k][0]}${arrow}</small></a></li>`).join('')}</ul>`;
+const path=()=>`<ol class="path"><li>${ico.talk}<b>${t('決める','Decide')}</b></li><li>${ico.make}<b>${t('作る','Build')}</b></li><li>${ico.loop}<b>${t('動かす','Run')}</b></li></ol>`;
 const steps3={ichigeki:()=>[t('出走データ','Race entries'),t('予測AIの<wbr>開発と運用','Prediction AI'),t('一撃くんで配信','Ichigeki-kun')],nankan:()=>[t('開催データ','Race data'),t('AI予想と<wbr>放送用画像','Predictions and graphics'),t('番組で放送','On air')]};
 const clients=()=>`<div class="clients">${client('ichigeki',t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'),steps3.ichigeki())}${client('nankan',t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'),steps3.nankan())}</div>`;
 const LABLINE=()=>t('AIで試したことと、その結果','What we tried with AI, and what came of it');
 const head=(name,more,key,line='')=>`<div class="sectionHead"><h2${line?' class="withline"':''}>${name}${line?`<span>${line}</span>`:''}</h2>${link(key,more)}</div>`;
 function home(){
  return `<section class="open">
- <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1></div>
+ <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1><div class="desk"><p class="say assistant">${t('akamiのAIがお話を伺います。<br>AIに任せたい仕事を教えてください。','I’m akami’s AI.<br>What work would you hand to AI?')}</p><button class="write" onclick="openChat()"><span>${t('相談を書く','Write to our AI')}</span><i>${arrow}</i></button></div></div>
  </section>
- <section id="offer" class="offer">
- <h2>${t('会社ごと、AIで動くように<wbr>変えたい経営者へ。','For leaders who want AI to run through the whole company.')}</h2>
- ${jobs()}${mail()}
- </section>
- <section class="made" id="made">
- ${head(t('作って、動かしているもの','What we build and run'),t('すべて見る','All works'),'works')}
- <h3 class="group">${t('企業と','With clients')}</h3>
- ${clients()}
- <h3 class="group">${t('自社で','Our own')}</h3>
- <div class="owns">
- ${own('mikomi','mikomi-top.jpg',t('AIに意見を聞く','Feedback from AI readers'))}
- </div>
- </section>
+ <section id="offer" class="offer"><h2>${t('AIで動く仕事と<wbr>サービスを作ります。','We build work and services that run on AI.')}</h2><ul class="shows">
+<li><small>${t('進め方','How it works')}</small><a class="pic way" href="${url('about')}">${path()}</a><a class="can1" href="${url('about')}">${t('経営者と進めるAI顧問','AI advisory for company leaders')}${arrow}</a></li>
+<li><small>${t('提供先','Clients')}</small><div class="pic two">${['ichigeki','nankan'].map(k=>`<a href="${url(k)}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></a>`).join('')}</div><a class="can1" href="${url('works')}">${t('予測AIの開発と運用','Building and running prediction AI')}${arrow}</a></li>
+<li><small>${t('自社サービス','Our own')}</small><a class="pic" href="${url('mikomi')}"><span class="mk"><img src="assets/logo.svg" alt="">${works.mikomi[0]}</span></a><a class="can1" href="${url('mikomi')}">${t('AIを使った新しいサービスの開発','Creating new services with AI')}${arrow}</a></li></ul>${mail()}</section>
  <section class="rule">${head('Lab',t('記事一覧','All notes'),'lab',LABLINE())}${['talk','check','study'].map(story).join('')}</section>
  <section class="rule">${head('About',t('事業の詳細','Our business'),'about')}<dl class="corp">
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
@@ -50,10 +38,8 @@ function home(){
 }
 function about(){
  return `<div class="inner about"><h1 class="title">About</h1>
- <h2>${t('会社ごと、AIで動くように変える','Bring AI into the whole company')}</h2>${path()}
+ <h2>${t('会社ごと、AIで動くように変える','Bring AI into the whole company')}</h2><ol class="path five"><li>${ico.talk}<b>${t('相談','Talk')}</b><small>${t('実データは不要','No real data needed')}</small></li><li>${ico.found}<b>${t('試す','Trial')}</b></li><li>${ico.sheet}<b>${t('決める','Decide')}</b><small>${t('見積もり','Quote')}</small></li><li>${ico.make}<b>${t('作る','Build')}</b></li><li>${ico.loop}<b>${t('動かす','Run')}</b></li></ol>${mail()}
  <h2>${t('予測AI','Prediction AI')}</h2>${clients()}
- <h2>${t('ご相談から','Getting started')}</h2><ol class="path"><li>${ico.talk}<b>${t('相談','Talk')}</b><small>${t('実データは不要','No real data needed')}</small></li><li>${ico.found}<b>${t('試す','Trial')}</b></li><li>${ico.sheet}<b>${t('見積もり','Quote')}</b></li></ol>
- ${mail()}
  <h2>${t('会社概要','Company')}</h2><dl class="corp">
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
  <dt>${t('代表','Founder')}</dt><dd>${t('代表取締役　安東 卓也','Takuya Ando, Representative Director')}</dd>
