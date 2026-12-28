@@ -1,8 +1,8 @@
 const flow=(a,b,c)=>`<ol class="flow"><li>${a}</li><li class="ours"><small>${t('akamiの担当','akami')}</small><span>${b}</span></li><li>${c}</li></ol>`;
-const client=(k,who,steps)=>`<a class="client" href="${url(k)}"><div class="plate2 plate-${k}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></div><small class="who">${who}</small><h3>${works[k][0]}${arrow}</h3>${flow(...steps)}</a>`;
+const client=(k,who,steps)=>`<a class="client" href="${url(k)}"><div class="plate2 plate-${k}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></div><small class="who">${who}</small><h3>${works[k][0]}${arrow}</h3><div class="part"><small>${t('akamiの担当','Our part')}</small>${steps[1]}</div></a>`;
 const own=(k,img,what)=>`<a class="own own-${k}" href="${url(k)}"><div class="shot"><img src="assets/${img}" alt=""></div><h3>${works[k][0]}${arrow}</h3><small>${what}</small></a>`;
-const SLOTS=3,TAKEN=0;
-const mail=()=>{const left=SLOTS-TAKEN;return `<div class="ask"><div class="seats"><small>${t('同時にお受けするのは3社まで','Up to three companies at a time')}</small><b>${left>0?t(`残り${left}社`,`${left} ${left>1?'places':'place'} open`):t('ただいま満枠です','Currently full')}</b></div>${askButton()}</div>`};
+const OPEN=3;
+const mail=()=>`<div class="ask"><div class="seats"><small>${t('新規のご依頼','New clients')}</small><b>${OPEN>0?t(`残り${OPEN}社`,`${OPEN} ${OPEN>1?'places':'place'} left`):t('次の枠をご案内します','Ask us about the next opening')}</b></div>${askButton()}</div>`;
 const go=(id,label)=>`<button onclick="document.querySelector('#${id}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">${label}${arrow}</button>`;
 const aiDot='<i class="dot">AI</i>';
 const shapes={
@@ -18,14 +18,18 @@ const shapes={
 };
 const ico=new Proxy(shapes,{get:(o,k)=>svg(o[k])});
 const path=()=>`<ol class="path"><li>${ico.talk}<b>${t('決める','Decide')}</b></li><li>${ico.make}<b>${t('作る','Build')}</b></li><li>${ico.loop}<b>${t('回る','Run')}</b></li></ol>`;
-const jobs=()=>`<ul class="can">${[['ichigeki',t('予測AIの開発と運用','Building and running prediction AI')],['mikomi',t('AIを使った新しいサービスの開発','Creating new services with AI')]].map(([k,n])=>`<li><a href="${url(k)}"><b>${n}</b><small>${works[k][0]}${arrow}</small></a></li>`).join('')}</ul>`;
+const jobs=()=>`<ul class="can"><li><a href="${url('about')}"><b>${t('経営者と進めるAI顧問','AI advisory for company leaders')}</b><small>${t('進め方','How it works')}${arrow}</small></a></li>${[['ichigeki',t('予測AIの開発と運用','Building and running prediction AI')],['mikomi',t('AIを使った新しいサービスの開発','Creating new services with AI')]].map(([k,n])=>`<li><a href="${url(k)}"><b>${n}</b><small>${works[k][0]}${arrow}</small></a></li>`).join('')}</ul>`;
 const steps3={ichigeki:()=>[t('出走データ','Race entries'),t('予測AIの<wbr>開発と運用','Prediction AI'),t('一撃くんで配信','Ichigeki-kun')],nankan:()=>[t('開催データ','Race data'),t('AI予想と<wbr>放送用画像','Predictions and graphics'),t('番組で放送','On air')]};
 const clients=()=>`<div class="clients">${client('ichigeki',t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'),steps3.ichigeki())}${client('nankan',t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'),steps3.nankan())}</div>`;
 const LABLINE=()=>t('AIで試したことと、その結果','What we tried with AI, and what came of it');
 const head=(name,more,key,line='')=>`<div class="sectionHead"><h2${line?' class="withline"':''}>${name}${line?`<span>${line}</span>`:''}</h2>${link(key,more)}</div>`;
 function home(){
  return `<section class="open">
- <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1><div class="next">${go('offer',t('御社でできること','What we can do for you'))}</div></div>
+ <div><h1>${t('AIが働く会社','AI at work')}<span>${t('。','.')}</span></h1></div>
+ </section>
+ <section id="offer" class="offer">
+ <h2>${t('会社ごと、AIで動くように<wbr>変えたい経営者へ。','For leaders who want AI to run through the whole company.')}</h2>
+ ${jobs()}${mail()}
  </section>
  <section class="made" id="made">
  ${head(t('作って、動かしているもの','What we build and run'),t('すべて見る','All works'),'works')}
@@ -36,15 +40,11 @@ function home(){
  ${own('mikomi','mikomi-top.jpg',t('AIに意見を聞く','Feedback from AI readers'))}
  </div>
  </section>
- <section id="offer" class="offer">
- <h2>${t('会社ごと、AIで動くように<wbr>変えたい経営者へ。','For leaders who want AI to run through the whole company.')}</h2>
- ${jobs()}${mail()}
- </section>
  <section class="rule">${head('Lab',t('記事一覧','All notes'),'lab',LABLINE())}${['talk','check','study'].map(story).join('')}</section>
  <section class="rule">${head('About',t('事業の詳細','Our business'),'about')}<dl class="corp">
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
  <dt>${t('代表','Founder')}</dt><dd>${t('代表取締役　安東 卓也','Takuya Ando, Representative Director')}</dd>
- <dt>${t('設立','Established')}</dt><dd>${t('2020年10月','October 2020')}</dd>
+ <dt>${t('設立','Established')}</dt><dd>${t('2020年10月26日','26 October 2020')}</dd>
  <dt>${t('所在地','Location')}</dt><dd>${t('福岡県糟屋郡新宮町','Shingu, Fukuoka, Japan')}</dd>
  <dt>${t('事業','Business')}</dt><dd>${t('予測AIの開発・運用、企業のAI活用支援、自社サービスとゲームの開発','Prediction AI, AI adoption support, our own services and games')}</dd></dl></section>`
 }
@@ -58,7 +58,7 @@ function about(){
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
  <dt>${t('代表','Founder')}</dt><dd>${t('代表取締役　安東 卓也','Takuya Ando, Representative Director')}</dd>
  <dt>${t('設立','Established')}</dt><dd>${t('2020年10月26日','26 October 2020')}</dd>
- <dt>${t('本店','Address')}</dt><dd>${t('福岡県糟屋郡新宮町下府5丁目5番12号','5-5-12 Shimonofu, Shingu-machi, Kasuya-gun, Fukuoka, Japan')}</dd></dl>
+ <dt>${t('所在地','Address')}</dt><dd>${t('福岡県糟屋郡新宮町下府5丁目5番12号','5-5-12 Shimonofu, Shingu-machi, Kasuya-gun, Fukuoka, Japan')}</dd></dl>
  ${link('collaboration',t('GPU評価・共同研究','Hardware and research partnerships'))}</div>`
 }
 function playClip(b){
@@ -83,7 +83,7 @@ const meter=(name,rows)=>`<div class="meter"><h2>${name}</h2>${rows.map(([n,v,on
 function studyStory(){return meter(t('値段を変えたときの反応','Response to price changes'),[[t('人とAI','People and AI'),.98,1]])+meter(t('商品ごとの買われやすさ','Appeal of each product'),[[t('人と人','People and people'),.84],[t('人とAI','People and AI'),.65,1]])+`<small class="who">${t('数字は相関。1に近いほど傾向が似ている　／　「人と人」は、同じ100人を半分ずつに分けて比べた値','Correlation: closer to 1 means a more similar pattern · “People and people” compares two halves of the same 100 people')}</small>`+report(
  t('ミコミは、AIの仮想回答で企画への反応を調べるサービス。人の答えとどのくらい傾向が合うかを確かめたかった。','Mikomi uses simulated answers to explore reactions to an idea. We wanted to see how closely those answers follow real ones.'),
  t('実在の100人が40商品を「買う・買わない」で答えた公開データ（Twin-2K-500）を使用。同じ商品と値段をAIにも見せ、4,000件の回答を比べた。','We used Twin-2K-500, a public dataset in which 100 people judged 40 products. AI saw the same products and prices, and we compared 4,000 answers.'),
- t('値段が上がると買う気が下がる流れは、人とよく似ていた。商品ごとの買われやすさは、人どうしで比べても0.84。AIは0.65だった。買う人の割合をそのまま当てるものではないため、ミコミでは案どうしの比較に使っている。','Interest fell with price much as it did for people, with a correlation of 0.98. For product appeal, two groups of people matched each other at 0.84, and AI matched people at 0.65. The scores are not purchase rates, so Mikomi uses them to compare ideas with one another.'))+link('mikomi',works.mikomi[0])}
+ t('値段が上がると買う気が下がる流れは、人とよく似ていた。商品ごとの買われやすさは、人どうしが0.84、人とAIが0.65。この結果をもとに、ミコミは案どうしを比べる道具として作っている。','Interest fell with price much as it did for people, with a correlation of 0.98. For product appeal, two groups of people matched each other at 0.84, and AI matched people at 0.65. Mikomi builds on this as a tool for comparing ideas with one another.'))+link('mikomi',works.mikomi[0])}
 function drawStory(){return `<img src="assets/hiraku.jpg" alt="${t('ひらく','Hiraku')}">`+report(
  t('画像生成AIを使わず、AIが書いたプログラムだけでどこまで絵になるか試したかった。','We wanted to see how far a painting could go using only a program written by AI, with no image generator.'),
  t('紙の凹凸と、そこに残るパステルの粒を1画素ずつ計算して夕景を描いた。描くAIと確かめるAIは分けた。','The program calculates the grain of the paper and the pastel left on it, pixel by pixel. One AI painted and others reviewed.'),
@@ -96,14 +96,14 @@ function studioStory(){return `<picture><source media="(max-width:760px)" srcset
  t('漫画には企画、ネーム、作画、写植と多くの工程がある。AIで連載を続けられる道具がほしかった。','Manga takes many steps, from planning and layouts to art and lettering. We wanted a tool that could keep a series going with AI.'),
  t('企画会議から書き出しまでを1つの画面にまとめた。登場人物は設定画を決め、どのコマでも同じ顔と服装になるようにした。','We put every step from story meeting to export on one screen. Each character has a reference drawing to keep the face and clothes consistent.'),
  t('不良と狛犬が旅をする『阿の字の旅』が、第7話まで、112ページ、466コマになった。','Our series about a delinquent and a stone guardian dog has reached episode seven, with 112 pages and 466 panels.'))+link('manga',t('読み切り漫画「最後の一字」','The Last Character, a manga drawn in code'))}
-function siteStory(){return `<img src="assets/top-20261227.jpg" alt="${t('いまのトップ','The current top page')}">`+report(
+function siteStory(){return `<img src="assets/top-20261228.jpg" alt="${t('いまのトップ','The current top page')}">`+report(
  t('公式サイトを、AIが働く会社だと伝わるものに作り直したかった。','We wanted to rebuild our website so that it presents us as a company where AI works.'),
  t('AIが案を作り、ミコミで経営者役のAIに見せて直すことを4回くり返した。何を載せるかは社長が決めた。','AI drafted the pages, showed them to simulated business owners in Mikomi and revised them, four times over. Our founder decided what to include.'),
  t('会社の説明を減らし、実際に動いているサービスを先に見せる形になった。','The result says less about us and shows the services we run first.'))+link('mikomi',works.mikomi[0])}
 function gpuReport(){return report(
- t('社内のAIを動かすサーバーで、4枚のGPUをどう分けて使うと速いか知りたかった。','We wanted to find the faster way to split four GPUs in the server that runs our in-house AI.'),
- t('AMD Radeon AI PRO R9700を、2枚ずつ2組で使う構成と、4枚まとめて使う構成で測った。','We measured AMD Radeon AI PRO R9700 cards as two pairs and as one group of four.'),
- t('1人で使うなら4枚まとめた構成が早く返り始め、2人同時なら2組に分けた構成が多く生成できた。','For one user, the group of four started answering sooner. For two at once, the two pairs generated more.'))}
+ t('社内のAIを動かすサーバーを、使い方に合った速い構成にしたかった。','We wanted the fastest setup for each way we use our in-house AI server.'),
+ t('AMD Radeon AI PRO R9700を4枚使い、エンジンからモデルの設定まで組み合わせた2つの構成を測った。','Using four AMD Radeon AI PRO R9700 cards, we measured two complete setups, each with its own engine and model settings.'),
+ t('1人で使うなら構成Bが早く返り始め、2人同時なら構成Aが多く生成できた。','For one user, setup B started answering sooner. For two at once, setup A generated more.'))}
 const privacy=()=>'<div class="inner"><h1 class="title">'+t('個人情報の扱い','Privacy')+'</h1><dl class="corp">'+[
  [t('情報','What we receive'),t('相談のチャットに入力いただいたお名前、メールアドレス、会話の内容。その後のメールのやり取り。','Your name, email address and conversation in the chat, and any emails that follow.')],
  [t('目的','How we use it'),t('ご相談への対応と、ご連絡。','To handle your inquiry and contact you.')],
@@ -112,7 +112,7 @@ const privacy=()=>'<div class="inner"><h1 class="title">'+t('個人情報の扱�
  [t('ご請求','Your requests'),t('開示・訂正・削除のご希望は、相談のチャットからお知らせください。ご本人と確かめたうえで対応します。','Tell us in the chat. We will respond after confirming your identity.')],
  [t('運営者','Operator'),t('akami株式会社　代表取締役 安東 卓也<br>福岡県糟屋郡新宮町下府5-5-12','akami Inc. · Takuya Ando, Representative Director<br>5-5-12 Shimonofu, Shingu-machi, Kasuya-gun, Fukuoka, Japan')]
 ].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl></div>';
-const past=()=>'<section class="past"><h2>'+t('これまでに手がけたもの','Past work')+'</h2><div>'+[
+const past=()=>'<section class="past"><h2>'+t('過去の実績','Past work')+'</h2><div>'+[
  ['AI',[['アパレル向けAI','AI for apparel'],['棚割りの最適化','Shelf layout optimization'],['面接の採点','Interview scoring'],['帳票の読み取り','Document reading'],['リアルタイム翻訳','Real-time translation'],['教師データ作成ソフト','Training data software'],['絵画のAI','AI for painting']]],
  [t('Web・アプリ','Web and apps'),[['建設機械のオークションサイト','Construction machinery auctions'],['英単語の学習アプリ','Vocabulary learning app'],['Webシステムの開発','Web systems'],['Webサイトの制作','Websites']]],
  [t('インフラ・研究開発','Infrastructure and R&D'),[['医療系システムのインフラ','Infrastructure for medical systems'],['IoT機器の研究開発','IoT device R&D'],['業務の自動化','Business process automation']]]

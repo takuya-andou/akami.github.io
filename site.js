@@ -6,8 +6,8 @@ const t=(ja,eng)=>en?eng:ja, url=(key='home')=>'#'+(en?'en/':'')+key,link=(k,lab
 const logo=()=>'<a class="logo" href="'+url()+'"><img src="assets/akami.svg" alt="akami"></a>';
 function data(){
 works={
- ichigeki:[t('一撃くん','Ichigeki-kun'),t('株式会社ネプラスが運営する一撃くんに、ボートレースのAI予想を提供。','We supply boat racing predictions to Ichigeki-kun, operated by Neplus.'),'data','ichigeki-kun-logo.png','https://ichigeki.macour.jp/lp/'],
- nankan:[t('南関東地方競馬チャンネル','Nankan Racing Channel'),t('スカパー！で放送される南関競馬の番組に、開催日のAI予想を提供。','We supply race-day predictions for regional horse racing coverage on SKY PerfecTV!'),'data','nankan-channel-logo.png','https://www.nankan-tv.com/'],
+ ichigeki:[t('一撃くん','Ichigeki-kun'),t('高配当を狙う「穴」の買い目を、前日と直前の2回、AIが予想。','AI picks long-shot bets twice for each race, the day before and just before the start.'),'data','ichigeki-kun-logo.png','https://ichigeki.macour.jp/lp/'],
+ nankan:[t('南関東地方競馬チャンネル','Nankan Racing Channel'),t('開催日の出走表とオッズからAIが予想し、放送で使う画像まで仕上げる。','AI predicts each race day from entries and odds, then turns the results into on-air graphics.'),'data','nankan-channel-logo.png','https://www.nankan-tv.com/'],
  mikomi:[t('ミコミ','Mikomi'),t('企画を読んだAIペルソナに、率直な意見を聞けるサービス。','Get feedback on an idea from simulated readers.'),'use','og-ja.png','https://mikomi.app/'],
  game:[t('夜陣将棋','Yajin Shogi'),t('見えない相手の駒を探りながら戦う、霧の中の将棋。','Play shogi with a limited view of your opponent.'),'play','game.png','https://yajin.akami.jp/'],
  jurassic:[t('ジュラシッククライシス','Jurassic Crisis'),t('恐竜が徘徊する研究所からの脱出を目指す、ブラウザで遊べるサバイバルホラー。','Escape a dinosaur-infested research facility in this browser survival horror game.'),'play','jurassic.jpg','https://takuya-andou.com/jurassic-crisis/'],
@@ -23,10 +23,11 @@ notes={
  study:[t('調査','Research'),t('AIの仮想回答と、人の回答の比較','Simulated answers and real answers'),t('ミコミの設計のもとになった研究を読む。','Designing Mikomi and interpreting synthetic feedback.')],
  draw:[t('絵画制作','Art'),t('コードだけで描いた夕景「ひらく」','Hiraku, a sunset drawn in code'),t('「ひらく」の紙と顔料の作り方。','How we modeled paper and pigment in Hiraku.')],
  site:[t('サイト制作','Web'),t('このサイトの制作記録','Making this website'),t('どこを押すかをAIに聞き、誰に届けるかを人が決めた記録。','AI suggested paths. Our founder chose an audience.')],
- gpu:['GPU',t('GPU 4枚構成の速度比較','Speed comparison of four-GPU setups'),t('ローカルLLMの応答時間と生成速度を、2つの構成で実測。','Time to first token and generation speed across two local inference setups.')]
+ gpu:['GPU',t('AIサーバー 2つの構成の速度比較','Two AI server setups, compared for speed'),t('ローカルLLMの応答時間と生成速度を、2つの構成で実測。','Time to first token and generation speed across two local inference setups.')]
 };
 }
-function tile(k){let [name,copy,cat,img]=works[k];return '<a data-cat="'+cat+'" class="tile" href="'+url(k)+'">'+cover(k)+'<h3>'+name+arrow+'</h3></a>'}
+function tile(k){let [name,copy,cat,img]=works[k];return '<a data-cat="'+cat+'" class="tile" href="'+url(k)+'">'+cover(k)+'<h3>'+name+arrow+'</h3><small class="did">'+did()[k]+'</small></a>'}
+const did=()=>({ichigeki:t('ボートレース予測AIの開発と運用','Boat racing prediction AI'),nankan:t('地方競馬のAI予想と放送用画像','Horse racing predictions and on-air graphics'),mikomi:t('AIに意見を聞けるサービス','Feedback from AI readers'),game:t('ブラウザで指せる、霧の中の将棋','Shogi in the fog, in your browser'),jurassic:t('ブラウザで遊べるサバイバルホラー','Survival horror in your browser')});
 function cover(k){return '<div class="cover photo-'+k+'">'+(k==='mikomi'?'<span class="bubble">'+t('誰に響く？','Who’s it for?')+'</span><div class="brand"><img src="assets/logo.svg" alt="">'+works[k][0]+'</div><span class="bubble">'+t('私なら、こう思う。','Here’s my take.')+'</span>':'<img src="assets/'+works[k][3]+'" alt="">')+'</div>'}
 const story=k=>'<a class="story" href="'+url(k)+'"><small>'+notes[k][0]+'</small><div><h3>'+notes[k][1]+'</h3></div>'+arrow+'</a>';
 const heading=(name,sub,more,key)=>'<div class="sectionHead"><h2>'+name+'<small>'+t(sub,'')+'</small></h2>'+link(key,more)+'</div>';
@@ -44,8 +45,7 @@ window.addEventListener('hashchange',render);render()
 function inside(){
  const back=(k,s)=>'<a class="back" href="'+url(k)+'">←　'+s+'</a>', intro=(a,b,c)=>'<div class="inner"><h1 class="title">'+a+'<small>'+t(b,'')+'</small></h1>'+(c?'<p class="lead">'+c+'</p>':''),panel=(a,b)=>'<div class="panel"><h2>'+a+'</h2><p>'+b+'</p></div>';
  if(r==='works'){
-  const selected=Object.keys(works).filter(k=>['use','play','data'].includes(works[k][2]));
-  return intro('Works','','')+'<div class="grid portfolio">'+selected.map(tile).join('')+'</div>'+past()+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
+  return intro('Works','','')+[[t('企業と','With clients'),['ichigeki','nankan']],[t('自社で','Our own'),['mikomi','game','jurassic']]].map(([g,l])=>'<h2 class="group">'+g+'</h2><div class="grid portfolio n'+l.length+'">'+l.map(tile).join('')+'</div>').join('')+past()+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
  }
  if(r==='lab')return '<div class="inner"><h1 class="title withline">Lab<span>'+LABLINE()+'</span></h1>'+Object.keys(notes).map(story).join('')+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'))+'</div>';
  if(r==='about'||r==='business')return about();
@@ -53,11 +53,11 @@ function inside(){
  if(r==='privacy')return privacy();
  if(r==='jurassic'){
   const [name,copy,,img,out]=works.jurassic
-  return '<article class="detail">'+back('works','Works')+'<div class="kicker">'+t('ブラウザ版　／　代表の個人サイトで公開','Browser game · Hosted on the founder’s personal site')+'</div><h1>'+name+'</h1><p>'+copy+'</p>'+link(out,t('ブラウザで遊ぶ','Play in browser'))+'<img src="assets/'+img+'" alt="'+name+'">'+'</article>'
+  return '<article class="detail">'+back('works','Works')+'<div class="kicker">'+t('代表 安東 卓也の制作　／　ブラウザ版','Made by our founder, Takuya Ando · Browser game')+'</div><h1>'+name+'</h1><p>'+copy+'</p>'+link(out,t('ブラウザで遊ぶ','Play in browser'))+'<img src="assets/'+img+'" alt="'+name+'">'+'</article>'
  }
  if(r==='nankan'||r==='ichigeki'){
-  const [name,,category,img,out]=works[r], boat=r==='ichigeki'
-  return '<article class="detail">'+back('works','Works')+'<h1>'+name+'</h1><figure class="casebrand"><img src="assets/'+img+'" alt="'+name+'"></figure><small class="who">'+(boat?t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'):t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'))+'</small>'+flow(...steps3[r]())+link(out,name+t('の公式サイト',' · Official site'))+'</article>'
+  const [name,copy,,img,out]=works[r], boat=r==='ichigeki'
+  return '<article class="detail">'+back('works','Works')+'<h1>'+name+'</h1><p>'+copy+'</p><figure class="casebrand"><img src="assets/'+img+'" alt="'+name+'"></figure><small class="who">'+(boat?t('株式会社ネプラス　／　ボートレース予想サービス','Neplus · Boat racing predictions'):t('スカパー！　／　地方競馬の専門チャンネル','SKY PerfecTV! · Regional horse racing'))+'</small>'+flow(...steps3[r]())+link(out,name+t('の公式サイト',' · Official site'))+'</article>'
  }
  if(Object.hasOwn(works,r)&&['watch','read'].includes(works[r][2])){
   const note=r==='hiraku'?'draw':'manga';
@@ -77,9 +77,9 @@ function article(){
  if(r==='check')return checkStory();
  if(r==='manga')return mangaStory();
  if(r==='studio')return studioStory();
- if(r==='gpu')return gpuReport()+'<div class="panel"><h2>'+t('1人のときの待ち時間','Time to first token · one request')+'</h2>'+bars(2.30,1.54,'s')+'<h2>'+t('2人同時の合計生成速度','Aggregate decode · two concurrent requests')+'</h2>'+bars(914,321,'tok/s')+'</div><h2>'+t('測定条件','Test setup')+'</h2><p>'+t('合成した英語の文章を16,384トークン入力。キャッシュを再利用せず、1要求につき1,024トークンを生成。各条件3回の中央値です。','Synthetic English, 16,384 input tokens and 1,024 output tokens per request, cold cache. Median of three runs per condition.')+'</p><p>'+t('2枚×2組','2 pairs')+' (TP2 × 2)　Radiance 2.4.0 (WANAB3) · Qwen3.8-Flash-Next IQR-V4 · BF16 KV · MTP ≤ 9<br>'+t('4枚まとめて','Group of 4')+' (TP4)　Radiance 1.15.0 (custom) · FP8/IQ4_R MoE MTP-FT · FP8 KV · MTP ≤ 3</p><p>'+t('エンジン、モデルの重み、キャッシュ設定も異なります。結果は構成全体の比較で、GPUの分け方だけの効果は切り分けられません。','The engines, weights and cache settings differ. These results compare the complete setups and do not isolate the effect of grouping GPUs.')+'</p><a class="textlink" download href="assets/r9700-trials.csv">'+t('各試行の測定値','Download individual runs')+' ↓ CSV</a><a class="textlink" download href="assets/r9700-radiance.csv">'+t('条件別の中央値と測定元リンク','Medians and source links')+' ↓ CSV</a>'+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'));
+ if(r==='gpu')return gpuReport()+'<div class="panel"><h2>'+t('1人のときの待ち時間','Time to first token · one request')+'</h2>'+bars(2.30,1.54,'s')+'<h2>'+t('2人同時の合計生成速度','Aggregate decode · two concurrent requests')+'</h2>'+bars(914,321,'tok/s')+'</div><h2>'+t('測定条件','Test setup')+'</h2><p>'+t('合成した英語の文章を16,384トークン入力。キャッシュを再利用せず、1要求につき1,024トークンを生成。各条件3回の中央値です。','Synthetic English, 16,384 input tokens and 1,024 output tokens per request, cold cache. Median of three runs per condition.')+'</p><p>'+t('構成A　GPU 2枚×2組','Setup A · 2 pairs of GPUs')+' (TP2 × 2)　Radiance 2.4.0 (WANAB3) · Qwen3.8-Flash-Next IQR-V4 · BF16 KV · MTP ≤ 9<br>'+t('構成B　GPU 4枚','Setup B · 1 group of 4 GPUs')+' (TP4)　Radiance 1.15.0 (custom) · FP8/IQ4_R MoE MTP-FT · FP8 KV · MTP ≤ 3</p><a class="textlink" download href="assets/r9700-trials.csv">'+t('各試行の測定値','Download individual runs')+' ↓ CSV</a><a class="textlink" download href="assets/r9700-radiance.csv">'+t('条件別の中央値と測定元リンク','Medians and source links')+' ↓ CSV</a>'+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'));
  if(r==='study')return studyStory();
  if(r==='talk')return talkStory();
  return drawStory()
 }
-function bars(a,b,unit){return [[a,t('2枚×2組','2 pairs')],[b,t('4枚まとめて','Group of 4')]].map(([v,n])=>'<div class="bar"><span>'+n+'</span><i><b style="width:'+v/Math.max(a,b)*100+'%"></b></i><strong>'+v+' '+unit+'</strong></div>').join('')}
+function bars(a,b,unit){return [[a,t('構成A','Setup A')],[b,t('構成B','Setup B')]].map(([v,n])=>'<div class="bar"><span>'+n+'</span><i><b style="width:'+v/Math.max(a,b)*100+'%"></b></i><strong>'+v+' '+unit+'</strong></div>').join('')}
