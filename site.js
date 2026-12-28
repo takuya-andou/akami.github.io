@@ -3,7 +3,7 @@ const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const arrow=svg('<path d="M3 12h17m-7-7 7 7-7 7"/>'), chat=svg('<path d="M20.5 11A8.6 8.6 0 0 1 7 18.6L3 20l1.4-4.4A8.6 8.6 0 1 1 20.5 11Z"/><path d="M8 11h.3m3.5 0h.3m3.5 0h.3"/>'),world=svg('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>');
 let en=false,r='',sub='',works,notes;
 const t=(ja,eng)=>en?eng:ja, url=(key='home')=>'#'+(en?'en/':'')+key,link=(k,label)=>'<a class="textlink" href="'+(k.startsWith('https:')?k:url(k))+'">'+label+arrow+'</a>', desk=()=>'';
-const logo=()=>'<a class="logo" href="'+url()+'"><img src="assets/mark.svg" alt=""><img src="assets/wordmark.svg" alt="akami"></a>';
+const logo=()=>'<a class="logo" href="'+url()+'"><img src="assets/akami.svg" alt="akami"></a>';
 function data(){
 works={
  ichigeki:[t('一撃くん','Ichigeki-kun'),t('株式会社ネプラスが運営する一撃くんに、ボートレースのAI予想を提供。','We supply boat racing predictions to Ichigeki-kun, operated by Neplus.'),'data','ichigeki-kun-logo.png','https://ichigeki.macour.jp/lp/'],
