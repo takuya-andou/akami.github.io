@@ -43,7 +43,7 @@ function inside(){
  const back=(k,s)=>'<a class="back" href="'+url(k)+'">←　'+s+'</a>', intro=(a,b,c)=>'<div class="inner"><h1 class="title">'+a+'<small>'+t(b,'')+'</small></h1>'+(c?'<p class="lead">'+c+'</p>':''),panel=(a,b)=>'<div class="panel"><h2>'+a+'</h2><p>'+b+'</p></div>';
  if(r==='works'){
   const selected=Object.keys(works).filter(k=>['use','play','data'].includes(works[k][2]));
-  return intro('Works','','')+'<div class="grid portfolio">'+selected.map(tile).join('')+'</div>'+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
+  return intro('Works','','')+'<div class="grid portfolio">'+selected.map(tile).join('')+'</div>'+past()+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
  }
  if(r==='lab')return '<div class="inner"><h1 class="title withline">Lab<span>'+LABLINE()+'</span></h1>'+Object.keys(notes).map(story).join('')+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'))+'</div>';
  if(r==='about'||r==='business')return about();

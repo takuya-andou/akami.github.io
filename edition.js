@@ -103,3 +103,8 @@ const privacy=()=>'<div class="inner"><h1 class="title">'+t('個人情報の扱�
  [t('ご請求','Your requests'),t('開示・訂正・削除のご希望は、相談のチャットからお知らせください。ご本人と確かめたうえで対応します。','Tell us in the chat. We will respond after confirming your identity.')],
  [t('運営者','Operator'),t('akami株式会社　代表取締役 安東 卓也<br>福岡県糟屋郡新宮町下府5-5-12','akami Inc. · Takuya Ando, Representative Director<br>5-5-12 Shimonofu, Shingu-machi, Kasuya-gun, Fukuoka, Japan')]
 ].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl></div>';
+const past=()=>'<section class="past"><h2>'+t('これまでに手がけたもの','Past work')+'</h2><div>'+[
+ ['AI',[['アパレル向けAI','AI for apparel'],['棚割りの最適化','Shelf layout optimization'],['面接の採点','Interview scoring'],['帳票の読み取り','Document reading'],['リアルタイム翻訳','Real-time translation'],['教師データ作成ソフト','Training data software'],['絵画のAI','AI for painting']]],
+ [t('Web・アプリ','Web and apps'),[['建設機械のオークションサイト','Construction machinery auctions'],['英単語の学習アプリ','Vocabulary learning app'],['Webシステムの開発','Web systems'],['Webサイトの制作','Websites']]],
+ [t('インフラ・研究開発','Infrastructure and R&D'),[['医療系システムのインフラ','Infrastructure for medical systems'],['IoT機器の研究開発','IoT device R&D'],['業務の自動化','Business process automation']]]
+].map(([h,l])=>'<div><h3>'+h+'</h3><ul>'+l.map(x=>'<li>'+t(...x)+'</li>').join('')+'</ul></div>').join('')+'</div></section>';

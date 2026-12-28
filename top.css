@@ -94,3 +94,4 @@ button.mail{border:0;cursor:pointer;text-align:left}.footmail{font-weight:600}
 .chat .log .say{margin:0}
 .human{min-height:0;margin-bottom:12px}
 dialog small a{color:inherit;text-decoration:underline}
+.past{margin:72px 0 40px}.past>div{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid #d8d6cf;padding-top:24px;margin-top:20px}.past h3{font-size:14px;color:#c63a28;margin:0 0 10px}.past ul{list-style:none;margin:0;padding:0}.past li{padding:7px 0;line-height:1.6}@media(max-width:760px){.past>div{grid-template-columns:1fr;gap:24px}}
