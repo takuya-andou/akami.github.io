@@ -131,3 +131,6 @@ dialog small a{color:inherit;text-decoration:underline}
 
 .open>div{display:block}.open .what{font-size:clamp(19px,2.1vw,34px);font-weight:600;line-height:1.6;margin:18px 0 0;word-break:keep-all}.desk{width:min(720px,100%);margin-top:clamp(28px,3vw,48px)}.offer .shows{margin-top:0}
 @media(min-width:761px) and (max-width:1100px){.shows .two a:first-child img{max-width:38%}}
+.goto{align-self:flex-start;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1.5px solid var(--red);border-radius:22px;color:var(--red);font-size:14px;font-weight:600;background:#fff}
+.chat.beside{position:fixed;inset:auto 24px 24px auto;margin:0;z-index:50;width:min(360px,100vw);height:min(560px,100dvh);padding:20px}
+@media(max-width:760px){.chat.beside{inset:auto 0 0 0;width:100vw;height:54dvh;border-radius:18px 18px 0 0;padding:16px 18px}.chat.beside h2{font-size:16px;margin-bottom:10px}.chat.beside .x{top:4px;right:8px}}

@@ -10,10 +10,10 @@ const trouble=e=>({human:t('確認が終わるまで少しお待ちください'
 const q=s=>box.querySelector(s);
 let guarding;const guard=()=>!CHAT_KEY?Promise.resolve(null):guarding||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>ok(turnstile);s.onerror=()=>{guarding=null;no(Error('load'))};document.head.append(s)});
 function openChat(){
- if(!box){box=document.createElement('dialog');box.className='chat';document.body.append(box);box.addEventListener('click',e=>{if(e.target===box)box.close()})}
+ if(!box){box=document.createElement('dialog');box.className='chat';document.body.append(box);box.addEventListener('click',e=>{if(e.target===box&&!box.classList.contains('beside'))box.close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.open&&box.classList.contains('beside'))box.close()})}
  token=store.get();
  if(token)call('chat',{token}).then(c=>{if(!c.open)throw Error('closed');room(c.messages)}).catch(()=>{store.set('');door()});else door();
- if(!box.open)box.showModal();
+ if(!box.open){box.classList.remove('beside');box.showModal()}
 }
 const top_=`<button class="x" onclick="this.closest('dialog').close()" aria-label="Close">×</button>`;
 function door(){
@@ -23,6 +23,14 @@ function door(){
   try{const c=await call('start',{name:f.get('name'),email:f.get('email'),website:f.get('website'),check:pass,lang:en?'en':'ja'});token=c.token;store.set(token);room(c.messages)}
   catch(x){q('.err').textContent=trouble(x);b.disabled=false;if(mark!==undefined){pass='';turnstile.reset(mark)}}};
 }
+const PAGE=()=>({works:'Works',past:t('過去の実績','Past work'),ichigeki:t('一撃くん','Ichigeki-kun'),nankan:t('南関東地方競馬チャンネル','Nankan Racing Channel'),mikomi:t('ミコミ','Mikomi'),game:t('夜陣将棋','Yajin Shogi'),jurassic:t('ジュラシッククライシス','Jurassic Crisis'),lab:'Lab',check:t('LINEスタンプ','LINE stickers'),manga:t('漫画「最後の一字」','The Last Character'),studio:t('コマドリ','Komadori'),talk:t('人物映像','Talking videos'),gpu:t('AIサーバーの速度比較','AI server speed test'),collaboration:t('技術協力','Partnerships'),about:t('会社概要','About'),privacy:t('個人情報の扱い','Privacy')});
+function show(page){
+ if(!Object.hasOwn(PAGE(),page))return;const name=PAGE()[page];
+ const a=document.createElement('button');a.type='button';a.className='goto';a.innerHTML=`<span>${name}</span>${arrow}`;a.onclick=()=>turn(page);q('.log').append(a);turn(page);requestAnimationFrame(()=>{const l=q('.log');l.scrollTop=l.scrollHeight})}
+function turn(page){
+ if(!box.classList.contains('beside')){box.classList.add('beside');box.close();box.show()}
+ const to=url(page==='past'?'works':page),jump=()=>{if(page==='past')document.querySelector('.past')?.scrollIntoView({block:'start'})};
+ if(location.hash===to)jump();else{window.addEventListener('hashchange',jump,{once:true});location.hash=to}}
 function put(role,text){const p=document.createElement('p');p.className='say '+role;p.textContent=text;q('.log').append(p);p.scrollIntoView({block:'end'});return p}
 function room(messages){
  ended=false;
@@ -32,7 +40,7 @@ function room(messages){
  area.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();q('form').requestSubmit()}};
  q('form').onsubmit=async e=>{e.preventDefault();const text=area.value.trim(),b=q('.send');if(!text||b.disabled)return;
   b.disabled=end.disabled=true;q('.err').textContent='';area.value='';const mine=put('user',text),dots=put('assistant wait','・・・');
-  try{const c=await call('say',{token,text});dots.remove();c.messages.forEach(m=>put(m.role,m.body));end.hidden=false;if(!c.open)close_()}
+  try{const c=await call('say',{token,text});dots.remove();c.messages.forEach(m=>{put(m.role,m.body);if(m.page)show(m.page)});end.hidden=false;if(!c.open)close_()}
   catch(x){dots.remove();if(x.message==='closed'){close_()}else{mine.remove();area.value=text;q('.err').textContent=trouble(x)}}
   b.disabled=end.disabled=false;if(!ended)area.focus()};
  end.onclick=async()=>{end.disabled=true;try{await call('end',{token});put('assistant',t('ありがとうございました。内容を確認し、必要に応じてメールでご連絡します。','Thank you. We will look at the details and email you if needed.'));close_()}catch(x){q('.err').textContent=trouble(x);end.disabled=false}};
