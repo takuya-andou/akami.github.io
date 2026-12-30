@@ -28,7 +28,7 @@ notes={
 };
 }
 function tile(k){let [name,copy,cat,img]=works[k];return '<a data-cat="'+cat+'" class="tile" href="'+url(k)+'">'+cover(k)+'<h3>'+name+arrow+'</h3><small class="did">'+did()[k]+'</small></a>'}
-const did=()=>({ichigeki:t('ボートレース予測AIの開発と運用','Boat racing prediction AI'),nankan:t('地方競馬のAI予想と放送用画像','Horse racing predictions and on-air graphics'),mikomi:t('AIに意見を聞けるサービス','Feedback from AI readers'),wagaya:t('犬猫の写真や子どもの絵で作る動くLINEスタンプ','Animated LINE stickers from pet photos or drawings'),game:t('ブラウザで指せる、霧の中の将棋','Shogi in the fog, in your browser'),jurassic:t('ブラウザで遊べるサバイバルホラー','Survival horror in your browser')});
+const did=()=>({ichigeki:t('ボートレース予測AIの開発と運用','Boat racing prediction AI'),nankan:t('地方競馬のAI予想と放送用画像','Horse racing predictions and on-air graphics'),mikomi:t('AIに意見を聞けるサービス','Feedback from AI readers'),wagaya:t('犬猫の写真や子どもの絵で作る動くLINEスタンプ','Animated LINE stickers from dog or cat photos or children’s drawings'),game:t('ブラウザで指せる、霧の中の将棋','Shogi in the fog, in your browser'),jurassic:t('ブラウザで遊べるサバイバルホラー','Survival horror in your browser')});
 function wagayaArt(){
  return '<div class="wagaya-art"><img class="still" src="assets/wagaya-cat.webp" alt="'+t('猫のむぎ','Mugi the cat')+'"><img class="motion" src="assets/wagaya-ohayou.webp" alt="'+t('おはようと話す猫のむぎ','Mugi the cat saying good morning')+'"><img class="motion" src="assets/wagaya-okaeri.webp" alt="'+t('おかえりと話す柴犬','A Shiba Inu saying welcome home')+'"></div>'
 }
@@ -59,10 +59,9 @@ function inside(){
   const [name,copy,,,out]=works.wagaya
   return '<article class="detail wagaya-page">'+back('works','Works')+'<h1>'+name+'</h1><p>'+copy+'</p>'+wagayaArt()+
    '<p class="sample-note">'+t('左は実際の猫「むぎ」の写真から、右はAIで生成した柴犬の作例です。','The cat is based on a photo of Mugi. The Shiba Inu is an AI-generated example.')+'</p>'+
-   '<p>'+t('まずは見本を1個、無料で確認できます。気に入ったら残りの23個を決め、完成したデータを使って、ご自身のパソコンからLINEに申請します。','Preview one sticker for free. If you like it, choose the other 23 and use the files we deliver to apply to LINE from your computer.')+'</p>'+
+   '<p>'+t('まずは見本を1個、無料で確認できます。気に入ったら残りの23個を決め、24個セットの制作料をお支払いください。完成データが届いたら、ご自身のパソコンからLINEに申請します。','Preview one sticker for free. If you like it, choose the other 23 and pay the production fee for the set of 24. Once you receive the files, use your computer to submit them to LINE.')+'</p>'+
    '<p>'+t('見本はLINEでは使えません。審査を通して公開した後は、プレゼントを含めて使う方の人数分、LINEでの購入が必要です。購入リンクや送ったスタンプから家族以外の方も見ることができます。','The sample cannot be used in LINE. Once released, the set must be purchased separately on LINE for each user. It can also be given as a gift. Anyone with a purchase link or a sticker sent to them can view it.')+'</p>'+
-   '<p class="availability">'+t('現在は新規受付の準備中です。','We are preparing to take orders.')+'</p>'+
-   link(out,t('わがやスタンプの作例と料金を見る','See examples and pricing (Japanese)'))+
+   link(out,t('わがやスタンプで無料見本を申し込む','Request a free sample (Japanese)'))+
    link('check',t('猫のむぎを動かした話をLabで読む','How we animated Mugi'))+'</article>'
  }
  if(r==='jurassic'){
