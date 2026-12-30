@@ -9,6 +9,7 @@ works={
  ichigeki:[t('一撃くん','Ichigeki-kun'),t('高配当を狙う「穴」の買い目を、前日と直前の2回、AIが予想。','AI picks long-shot bets twice for each race, the day before and just before the start.'),'data','ichigeki-kun-logo.png','https://ichigeki.macour.jp/lp/'],
  nankan:[t('南関東地方競馬チャンネル','Nankan Racing Channel'),t('開催日の出走表とオッズからAIが予想し、放送で使う画像まで仕上げる。','AI predicts each race day from entries and odds, then turns the results into on-air graphics.'),'data','nankan-channel-logo.png','https://www.nankan-tv.com/'],
  mikomi:[t('ミコミ','Mikomi'),t('企画を読んだAIペルソナに、率直な意見を聞けるサービス。','Get feedback on an idea from simulated readers.'),'use','og-ja.png','https://mikomi.app/'],
+ wagaya:[t('わがやスタンプ','Wagaya Stamp'),t('「おはよう」も「おかえり」も、うちの子で。犬や猫の写真、お子さんが描いた絵に、家族でよく使う言葉を添えて、動くLINEスタンプを24個作ります。','Say good morning with a familiar face. We turn your dog or cat photos or a drawing by your child into 24 animated LINE stickers with phrases your family uses.'),'use','wagaya-cat.webp','https://wagaya.akami.jp/'],
  game:[t('夜陣将棋','Yajin Shogi'),t('見えない相手の駒を探りながら戦う、霧の中の将棋。','Play shogi with a limited view of your opponent.'),'play','game.png','https://yajin.akami.jp/'],
  jurassic:[t('ジュラシッククライシス','Jurassic Crisis'),t('恐竜が徘徊する研究所からの脱出を目指す、ブラウザで遊べるサバイバルホラー。','Escape a dinosaur-infested research facility in this browser survival horror game.'),'play','jurassic.jpg','https://takuya-andou.com/jurassic-crisis/'],
  hiraku:[t('ひらく','Hiraku'),t('紙の凹凸とパステルの粒子をコードで描いた夕景。','A pastel sunset rendered entirely in JavaScript.'),'read','hiraku.jpg'],
@@ -27,8 +28,11 @@ notes={
 };
 }
 function tile(k){let [name,copy,cat,img]=works[k];return '<a data-cat="'+cat+'" class="tile" href="'+url(k)+'">'+cover(k)+'<h3>'+name+arrow+'</h3><small class="did">'+did()[k]+'</small></a>'}
-const did=()=>({ichigeki:t('ボートレース予測AIの開発と運用','Boat racing prediction AI'),nankan:t('地方競馬のAI予想と放送用画像','Horse racing predictions and on-air graphics'),mikomi:t('AIに意見を聞けるサービス','Feedback from AI readers'),game:t('ブラウザで指せる、霧の中の将棋','Shogi in the fog, in your browser'),jurassic:t('ブラウザで遊べるサバイバルホラー','Survival horror in your browser')});
-function cover(k){return '<div class="cover photo-'+k+'">'+(k==='mikomi'?'<span class="bubble">'+t('誰に響く？','Who’s it for?')+'</span><div class="brand"><img src="assets/logo.svg" alt="">'+works[k][0]+'</div><span class="bubble">'+t('私なら、こう思う。','Here’s my take.')+'</span>':'<img src="assets/'+works[k][3]+'" alt="">')+'</div>'}
+const did=()=>({ichigeki:t('ボートレース予測AIの開発と運用','Boat racing prediction AI'),nankan:t('地方競馬のAI予想と放送用画像','Horse racing predictions and on-air graphics'),mikomi:t('AIに意見を聞けるサービス','Feedback from AI readers'),wagaya:t('犬猫の写真や子どもの絵で作る動くLINEスタンプ','Animated LINE stickers from pet photos or drawings'),game:t('ブラウザで指せる、霧の中の将棋','Shogi in the fog, in your browser'),jurassic:t('ブラウザで遊べるサバイバルホラー','Survival horror in your browser')});
+function wagayaArt(){
+ return '<div class="wagaya-art"><img class="still" src="assets/wagaya-cat.webp" alt="'+t('猫のむぎ','Mugi the cat')+'"><img class="motion" src="assets/wagaya-ohayou.webp" alt="'+t('おはようと話す猫のむぎ','Mugi the cat saying good morning')+'"><img class="motion" src="assets/wagaya-okaeri.webp" alt="'+t('おかえりと話す柴犬','A Shiba Inu saying welcome home')+'"></div>'
+}
+function cover(k){if(k==='wagaya')return '<div class="cover photo-wagaya">'+wagayaArt()+'</div>';return '<div class="cover photo-'+k+'">'+(k==='mikomi'?'<span class="bubble">'+t('誰に響く？','Who’s it for?')+'</span><div class="brand"><img src="assets/logo.svg" alt="">'+works[k][0]+'</div><span class="bubble">'+t('私なら、こう思う。','Here’s my take.')+'</span>':'<img src="assets/'+works[k][3]+'" alt="">')+'</div>'}
 const story=k=>'<a class="story" href="'+url(k)+'"><small>'+notes[k][0]+'</small><div><h3>'+notes[k][1]+'</h3></div>'+arrow+'</a>';
 const heading=(name,sub,more,key)=>'<div class="sectionHead"><h2>'+name+'<small>'+t(sub,'')+'</small></h2>'+link(key,more)+'</div>';
 const menus={works:'Works',lab:'Lab',about:'About'};
@@ -45,12 +49,22 @@ window.addEventListener('hashchange',render);render()
 function inside(){
  const back=(k,s)=>'<a class="back" href="'+url(k)+'">←　'+s+'</a>', intro=(a,b,c)=>'<div class="inner"><h1 class="title">'+a+'<small>'+t(b,'')+'</small></h1>'+(c?'<p class="lead">'+c+'</p>':''),panel=(a,b)=>'<div class="panel"><h2>'+a+'</h2><p>'+b+'</p></div>';
  if(r==='works'){
-  return intro('Works','','')+[[t('企業と','With clients'),['ichigeki','nankan']],[t('自社で','Our own'),['mikomi','game','jurassic']]].map(([g,l])=>'<h2 class="group">'+g+'</h2><div class="grid portfolio n'+l.length+'">'+l.map(tile).join('')+'</div>').join('')+past()+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
+  return intro('Works','','')+[[t('企業と','With clients'),['ichigeki','nankan']],[t('自社で','Our own'),['mikomi','wagaya','game','jurassic']]].map(([g,l])=>'<h2 class="group">'+g+'</h2><div class="grid portfolio n'+l.length+'">'+l.map(tile).join('')+'</div>').join('')+past()+link('lab',t('映像や絵の制作実験はLabへ','Explore our experiments in film and art'))+'</div>'
  }
  if(r==='lab')return '<div class="inner"><h1 class="title withline">Lab<span>'+LABLINE()+'</span></h1>'+Object.keys(notes).map(story).join('')+link('collaboration',t('研究設備と技術協力について','Hardware and partnerships'))+'</div>';
  if(r==='about'||r==='business')return about();
  if(r==='collaboration')return intro(t('技術協力','Partnerships'),'',t('発売前のGPUやAIアクセラレーターを、実際のAIサービスで使う条件に近づけて独立した立場で評価する方針です。評価機の貸与や共同研究のご提案を歓迎します。','We welcome pre-release hardware loans, evaluation samples and joint research. We aim to test independently under conditions that reflect real AI services.'))+panel(t('一緒に検証したいこと','What we can test together'),t('推論エンジンの互換性、最初の応答までの時間、同時利用時の生成速度、メモリ使用量。再現手順を添えて技術的なフィードバックを返し、商用AIシステムへの採用を検討します。','Inference engine compatibility, time to first token, concurrent throughput and memory use. We propose sharing reproducible feedback and assessing suitability for commercial deployments.'))+panel(t('社内の研究設備','In-house equipment'),'AMD Radeon AI PRO R9700 × 4 · 128 GB VRAM '+t('合計','total')+'<br>NVIDIA GeForce RTX 5090 / RTX 3090<br>Mac Studio M3 Ultra · 512 GB')+link('gpu',notes.gpu[1])+'<div class="contact"><p>'+t('評価機の貸与や共同研究のご相談','Hardware loans and joint research')+'</p>'+askButton()+'</div></div>';
  if(r==='privacy')return privacy();
+ if(r==='wagaya'){
+  const [name,copy,,,out]=works.wagaya
+  return '<article class="detail wagaya-page">'+back('works','Works')+'<h1>'+name+'</h1><p>'+copy+'</p>'+wagayaArt()+
+   '<p class="sample-note">'+t('左は実際の猫「むぎ」の写真から、右はAIで生成した柴犬の作例です。','The cat is based on a photo of Mugi. The Shiba Inu is an AI-generated example.')+'</p>'+
+   '<p>'+t('まずは見本を1個、無料で確認できます。気に入ったら残りの23個を決め、完成したデータを使って、ご自身のパソコンからLINEに申請します。','Preview one sticker for free. If you like it, choose the other 23 and use the files we deliver to apply to LINE from your computer.')+'</p>'+
+   '<p>'+t('見本はLINEでは使えません。審査を通して公開した後は、プレゼントを含めて使う方の人数分、LINEでの購入が必要です。購入リンクや送ったスタンプから家族以外の方も見ることができます。','The sample cannot be used in LINE. Once released, the set must be purchased separately on LINE for each user. It can also be given as a gift. Anyone with a purchase link or a sticker sent to them can view it.')+'</p>'+
+   '<p class="availability">'+t('現在は新規受付の準備中です。','We are preparing to take orders.')+'</p>'+
+   link(out,t('わがやスタンプの作例と料金を見る','See examples and pricing (Japanese)'))+
+   link('check',t('猫のむぎを動かした話をLabで読む','How we animated Mugi'))+'</article>'
+ }
  if(r==='jurassic'){
   const [name,copy,,img,out]=works.jurassic
   return '<article class="detail">'+back('works','Works')+'<div class="kicker">'+t('代表 安東 卓也の制作　／　ブラウザ版','Made by our founder, Takuya Ando · Browser game')+'</div><h1>'+name+'</h1><p>'+copy+'</p>'+link(out,t('ブラウザで遊ぶ','Play in browser'))+'<img src="assets/'+img+'" alt="'+name+'">'+'</article>'

@@ -27,7 +27,10 @@ function home(){
  <section id="offer" class="offer"><ul class="shows">
 <li><small>${t('進め方','How it works')}</small><a class="pic way" href="${url('about')}">${path()}</a><a class="can1" href="${url('about')}">${t('経営者と進めるAI顧問','AI advisory for company leaders')}${arrow}</a></li>
 <li><small>${t('提供先','Clients')}</small><div class="pic two">${['ichigeki','nankan'].map(k=>`<a href="${url(k)}"><img src="assets/${works[k][3]}" alt="${works[k][0]}"></a>`).join('')}</div><a class="can1" href="${url('works')}">${t('予測AIの開発と運用','Building and running prediction AI')}${arrow}</a></li>
-<li><small>${t('自社サービス','Our own')}</small><a class="pic" href="${url('mikomi')}"><span class="mk"><img src="assets/logo.svg" alt="">${works.mikomi[0]}</span></a><a class="can1" href="${url('mikomi')}">${t('AIを使った新しいサービスの開発','Creating new services with AI')}${arrow}</a></li></ul></section>
+<li><small>${t('自社サービス','Our own')}</small><div class="pic products">
+ <a href="${url('mikomi')}"><span class="mk"><img src="assets/logo.svg" alt="">${works.mikomi[0]}</span></a>
+ <a href="${url('wagaya')}"><span class="wg"><img src="assets/wagaya-cat.webp" alt="">${works.wagaya[0]}</span></a>
+</div><a class="can1" href="${url('works')}">${t('AIを使った自社サービス','Our AI services')}${arrow}</a></li></ul></section>
  <section class="rule">${head('Lab',t('記事一覧','All notes'),'lab',LABLINE())}${['talk','check','study'].map(story).join('')}</section>
  <section class="rule">${head('About',t('事業の詳細','Our business'),'about')}<dl class="corp">
  <dt>${t('会社名','Name')}</dt><dd>${t('akami株式会社','akami Inc.')}</dd>
@@ -64,7 +67,7 @@ const stats=a=>`<div class="stats">${a.map(([n,s])=>`<div><b>${n}</b><span>${s}<
 function checkStory(){return `<picture><source media="(prefers-reduced-motion:reduce) and (max-width:760px)" srcset="assets/mugi-phone-still.jpg"><source media="(prefers-reduced-motion:reduce)" srcset="assets/mugi-still.jpg"><source media="(max-width:760px)" srcset="assets/mugi-phone.webp"><img src="assets/mugi.webp" alt="${t('動くむぎのスタンプ24点','24 animated stickers of Mugi')}"></picture>`+report(
  t('家の猫「むぎ」の写真から、毎日使える動くスタンプを作れるか試したかった。','We wanted to see whether photos of Mugi, our cat at home, could become animated stickers for everyday chats.'),
  t('写真4枚をもとに、AIで24のポーズを描き、1点ずつ動かした。文字は読みやすいように最後に重ねた。','Starting from four photos, AI drew 24 poses and animated each one. The text was added last to keep it easy to read.'),
- t('LINEスタンプとして販売中。ほかの動物にも広げ、「akami スタジオ」には50作品以上が並んでいる。','The set is on sale as LINE stickers. We went on to other animals, and akami Studio now has more than 50 sets.'))+link('https://store.line.me/stickershop/product/36253467/ja',t('むぎのスタンプ','Mugi stickers'))+link('https://store.line.me/stickershop/author/6588295/ja',t('LINE STOREの「akami スタジオ」','akami Studio on LINE STORE'))}
+ t('LINEスタンプとして販売中。ほかの動物にも広げ、「akami スタジオ」には50作品以上が並んでいる。','The set is on sale as LINE stickers. We went on to other animals, and akami Studio now has more than 50 sets.'))+link('https://store.line.me/stickershop/product/36253467/ja',t('むぎのスタンプ','Mugi stickers'))+link('https://store.line.me/stickershop/author/6588295/ja',t('LINE STOREの「akami スタジオ」','akami Studio on LINE STORE'))+link('wagaya',t('犬や猫の写真で作る「わがやスタンプ」','Make a set with Wagaya Stamp'))}
 const meter=(name,rows)=>`<div class="meter"><h2>${name}</h2>${rows.map(([n,v,on])=>`<div class="bar${on?' on':''}"><span>${n}</span><i><b style="width:${v*100}%"></b></i><strong>${v.toFixed(2)}</strong></div>`).join('')}</div>`;
 function studyStory(){return meter(t('値段を変えたときの反応','Response to price changes'),[[t('人とAI','People and AI'),.98,1]])+meter(t('商品ごとの買われやすさ','Appeal of each product'),[[t('人と人','People and people'),.84],[t('人とAI','People and AI'),.65,1]])+`<small class="who">${t('数字は相関。1に近いほど傾向が似ている　／　「人と人」は、同じ100人を半分ずつに分けて比べた値','Correlation: closer to 1 means a more similar pattern · “People and people” compares two halves of the same 100 people')}</small>`+report(
  t('ミコミは、AIの仮想回答で企画への反応を調べるサービス。人の答えとどのくらい傾向が合うかを確かめたかった。','Mikomi uses simulated answers to explore reactions to an idea. We wanted to see how closely those answers follow real ones.'),
